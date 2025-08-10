@@ -1,0 +1,13 @@
+<div *ngIf="loader" class="loader-overlay">
+  <div class="loader"></div>
+</div>
+
+<h2 mat-dialog-title>Delete product</h2>
+<mat-dialog-content>
+    Would you like to delete product?
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button mat-dialog-close (click)="dialogRef.close(false)">No</button>
+    <button mat-raised-button color="warn" (click)="DeleteProduct()" *ngIf="data.deleteType == 'deleteProduct'" cdkFocusInitial>Yes</button>
+    <button mat-raised-button color="warn" (click)="DeleteCategory()" *ngIf="data.deleteType == 'deleteCategory'"  cdkFocusInitial>Yes</button>
+</mat-dialog-actions>

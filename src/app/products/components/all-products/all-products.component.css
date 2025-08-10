@@ -1,0 +1,310 @@
+section {
+  display: flex;
+  align-items: center;
+}
+
+.example-label {
+  font-size: 14px;
+  margin: 0 16px 0 8px;
+  min-width: 120px;
+}
+
+.example-button-row {
+  max-width: 600px;
+}
+
+.example-button-row .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+.example-flex-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.deleteBtn {
+  background: #f34121;
+  color: #fff;
+}
+
+.editBtn {
+  background: #345ee6;
+  color: #fff;
+}
+
+
+/* From Uiverse.io by njesenberger */
+.toggle-container {
+  --active-color: #18e36d;
+  --inactive-color: #d3d3d6;
+  position: relative;
+  aspect-ratio: 292 / 142;
+  height: 1.875em;
+}
+
+.toggle-input {
+  appearance: none;
+  margin: 0;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.toggle {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.toggle-background {
+  fill: var(--inactive-color);
+  transition: fill .4s;
+}
+
+.toggle-input:checked+.toggle .toggle-background {
+  fill: var(--active-color);
+}
+
+.toggle-circle-center {
+  transform-origin: center;
+  transition: transform .6s;
+}
+
+.toggle-input:checked+.toggle .toggle-circle-center {
+  transform: translateX(150px);
+}
+
+.toggle-circle {
+  transform-origin: center;
+  transition: transform .45s;
+  backface-visibility: hidden;
+}
+
+.toggle-circle.left {
+  transform: scale(1);
+}
+
+.toggle-input:checked+.toggle .toggle-circle.left {
+  transform: scale(0);
+}
+
+.toggle-circle.right {
+  transform: scale(0);
+}
+
+.toggle-input:checked+.toggle .toggle-circle.right {
+  transform: scale(1);
+}
+
+.toggle-icon {
+  transition: fill .4s;
+}
+
+.toggle-icon.on {
+  fill: var(--inactive-color);
+}
+
+.toggle-input:checked+.toggle .toggle-icon.on {
+  fill: #fff;
+}
+
+.toggle-icon.off {
+  fill: #eaeaec;
+}
+
+.toggle-input:checked+.toggle .toggle-icon.off {
+  fill: var(--active-color);
+}
+
+.button {
+  color: #474343;
+  width: 11.5em;
+  height: 2.9em;
+  border: #2a2f3b 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+}
+
+.button:hover {
+  background-color: #2a2f3b;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0px 0px 50px 5px rgba(65, 84, 114, 0.766);
+}
+
+.button i {
+  width: 1.6em;
+  margin: -0.2em 1.5em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+  padding-top: 6px;
+}
+
+.button i {
+  transition: transform 1s ease;
+  transform-origin: center;
+  /* مهم جداً لتدوير حول المركز */
+}
+
+.button:hover i {
+  transform: rotate(360deg);
+}
+
+.text {
+  margin: 0 1.5em
+}
+
+.productImage {
+  width: 70px;
+  height: 70px;
+}
+
+
+.dropdown {
+  min-width: 15em;
+  position: relative;
+  margin: 2em;
+}
+
+.dropdown * {
+  box-sizing: border-box;
+}
+
+.select {
+  background: #2a2f3b;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px #2a2f3b solid;
+  border-radius: .5em;
+  padding: 1em;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+.selected:hover {
+  background: #323741;
+}
+
+.caret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #fff;
+  transition: .3s;
+}
+
+.caret-rotate {
+  transform: rotate(180deg);
+}
+
+.menu {
+  list-style: none;
+  padding: .2em .5em;
+  background: #323741;
+  border: 1px #363a43;
+  box-shadow: 0 0.5em 1em rgba(0, 0, 0, .2);
+  border-radius: .5em;
+  color: #9fa5b5;
+  position: absolute;
+  top: 3em;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  display: none;
+  transition: .2s;
+  z-index: 1;
+}
+
+.menu li {
+  padding: 0.7em 0.5em;
+  margin: 0.3em 0;
+  border-radius: 0.5em;
+  cursor: pointer;
+
+  /* إضافة التحولات السلسة */
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.menu li:hover {
+  background: #345ee6;
+  color: white;
+  transform: translateX(4px); /* اختياري: إضافة حركة بسيطة */
+}
+
+.active {
+  background: #23242a;
+  color: #fff;
+}
+
+.menu-open {
+  display: block;
+  opacity: 1;
+}
+
+
+.button2 {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #2a2f3b;
+  border: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+  cursor: pointer;
+  transition-duration: .3s;
+  overflow: hidden;
+  position: relative;
+}
+
+.svgIcon {
+  width: 12px;
+  transition-duration: .3s;
+}
+
+.svgIcon path {
+  fill: white;
+}
+
+.button2:hover {
+  width: 140px;
+  border-radius: 50px;
+  transition-duration: .6s;
+  background-color: #2a2f3b;
+  align-items: center;
+}
+
+.button2:hover .svgIcon {
+  width: 50px;
+  transition-duration: .6s;
+  transform: translateY(35%);
+}
+
+.button2::before {
+  position: absolute;
+  top: -20px;
+  content: "Add product";
+  color: white;
+  transition-duration: .3s;
+  font-size: 2px;
+}
+
+.button2:hover::before {
+  font-size: 13px;
+  opacity: 1;
+  transform: translateY(30px);
+  transition-duration: .6s;
+}

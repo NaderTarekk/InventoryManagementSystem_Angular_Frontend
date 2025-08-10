@@ -1,0 +1,25 @@
+<mat-sidenav-container class="main-container">
+    <mat-sidenav style="width: 280px;" #drawer [mode]="isScreenSmall ? 'over' : 'side'" [opened]="!isScreenSmall">
+        <mat-toolbar style=" background: #2a2f3b"><span class="text-light">Menu</span></mat-toolbar>
+        <mat-nav-list style="height: 100%; background: #2a2f3b">
+            <a mat-list-item routerLink="/"><span class="text-light"><i class="fa-solid fa-house"></i> Home</span></a>
+            <a mat-list-item routerLink="/"><span class="text-light"><i class="fa-solid fa-shop"></i> Products</span></a>
+            <a mat-list-item routerLink="/"><span class="text-light"><i class="fa-solid fa-users"></i> Users</span></a>
+            <a mat-list-item routerLink="/categories/add-category"><span class="text-light"><i class="fa-solid fa-layer-group"></i> Categories</span></a>
+            <a mat-list-item routerLink="/users/login"><span class="text-light"><i class="fa-solid fa-right-to-bracket"></i> Login/Signup</span></a>
+        </mat-nav-list>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+        <mat-toolbar style="background: #fff;">
+            <button mat-icon-button (click)="drawer.toggle()" *ngIf="isScreenSmall">
+                <mat-icon>menu</mat-icon>
+            </button>
+            <!-- <span>all-products works!</span> -->
+        </mat-toolbar>
+        <div class="container mt-3">
+            <router-outlet></router-outlet>
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>

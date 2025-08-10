@@ -1,0 +1,26 @@
+.main-container {
+  height: 100vh;
+}
+
+.content {
+  padding: 20px;
+}
+
+.hide-on-large {
+  display: none;
+}
+
+/* Responsive example */
+@media (max-width: 768px) {
+  mat-sidenav {
+    width: 200px;
+  }
+
+  .hide-on-large {
+    display: inline-flex;
+  }
+}
+::ng-deep mat-sidenav {
+  background-color: red;
+  color: white; 
+}

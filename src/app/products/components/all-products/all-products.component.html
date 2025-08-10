@@ -1,0 +1,128 @@
+<div *ngIf="loader" class="loader-overlay">
+  <div class="loader"></div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center">
+
+  <mat-form-field class="w-2 5">
+    <mat-label>Filter</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search by anything..." #input>
+  </mat-form-field>
+
+  <div class="dropdown" (click)="toggleDropdown()">
+    <div class="select" [class.select-clicked]="isOpen">
+      <span class="selected">{{ selectedCategory?.name || 'All categories' }}</span>
+      <span class="caret" [class.caret-rotate]="isOpen"></span>
+    </div>
+
+    <ul class="menu" [class.menu-open]="isOpen">
+      <li [class.active]="!selectedCategory" (click)="selectCategory(null)">
+        All
+      </li>
+      <li *ngFor="let cat of categoriesList" [class.active]="selectedCategory?.name === cat.name"
+        (click)="selectCategory(cat)">
+        {{ cat.name }}
+      </li>
+    </ul>
+  </div>
+
+  <a href="/products/create-product" class="button2">
+    <div class="svgIcon">
+      <i class="svgIcon fa-solid fa-plus text-light"></i>
+    </div>
+  </a>
+
+</div>
+
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <ng-container matColumnDef="image">
+      <th mat-header-cell *matHeaderCellDef> Image </th>
+      <td mat-cell *matCellDef="let row">
+        <img [src]="'http://localhost:5181' + row.imageUrl" class="productImage my-3" alt="Product Image" />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+      <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="cost price">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Cost Price </th>
+      <td mat-cell *matCellDef="let row"> {{row.costPrice | currency}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="selling price">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Selling price </th>
+      <td mat-cell *matCellDef="let row"> {{row.sellingPrice | currency}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> quantity </th>
+      <td mat-cell *matCellDef="let row"> {{row.quantity}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="recorded level">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Level recorded </th>
+      <td mat-cell *matCellDef="let row"> {{row.recorderLevel}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="is active">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Is Active </th>
+      <td mat-cell *matCellDef="let row; let i = index">
+        <div class="toggle-container">
+          <input type="checkbox" class="toggle-input" [checked]="row.isActive" (change)="ChangeIsActive(row, i)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 142" class="toggle">
+            <path
+              d="M71 142C31.7878 142 0 110.212 0 71C0 31.7878 31.7878 0 71 0C110.212 0 119 30 146 30C173 30 182 0 221 0C260 0 292 31.7878 292 71C292 110.212 260.212 142 221 142C181.788 142 173 112 146 112C119 112 110.212 142 71 142Z"
+              class="toggle-background"></path>
+            <rect rx="6" height="64" width="12" y="39" x="64" class="toggle-icon on"></rect>
+            <path
+              d="M221 91C232.046 91 241 82.0457 241 71C241 59.9543 232.046 51 221 51C209.954 51 201 59.9543 201 71C201 82.0457 209.954 91 221 91ZM221 103C238.673 103 253 88.6731 253 71C253 53.3269 238.673 39 221 39C203.327 39 189 53.3269 189 71C189 88.6731 203.327 103 221 103Z"
+              fill-rule="evenodd" class="toggle-icon off"></path>
+            <g filter="url('#goo')">
+              <rect fill="#fff" rx="29" height="58" width="116" y="42" x="13" class="toggle-circle-center"></rect>
+              <rect fill="#fff" rx="58" height="114" width="114" y="14" x="14" class="toggle-circle left"></rect>
+              <rect fill="#fff" rx="58" height="114" width="114" y="14" x="164" class="toggle-circle right"></rect>
+            </g>
+            <filter id="goo">
+              <feGaussianBlur stdDeviation="10" result="blur" in="SourceGraphic"></feGaussianBlur>
+              <feColorMatrix result="goo" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" mode="matrix" in="blur">
+              </feColorMatrix>
+            </filter>
+          </svg>
+        </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="created at">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Created at </th>
+      <td mat-cell *matCellDef="let row"> {{row.createdAt | date }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Actions </th>
+      <td mat-cell *matCellDef="let row">
+        <section>
+          <div class="example-button-row">
+            <button (click)="openDialog(row.id, '0ms', '0ms')" mat-raised-button class="bg-danger text-light"><i
+                class="fa-solid fa-trash"></i></button>
+            <a (click)="openEditDialog(row, '0ms', '0ms')" mat-raised-button class="bg-primary text-light"><i
+                class="fa-solid fa-pen"></i></a>
+          </div>
+        </section>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+    </tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of users"></mat-paginator>
+</div>

@@ -1,0 +1,18 @@
+<div *ngIf="loader" class="loader-overlay">
+  <div class="loader"></div>
+</div>
+
+<h2 mat-dialog-title>Edit Category</h2>
+
+<mat-dialog-content [formGroup]="productForm">
+
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Product Name</mat-label>
+    <input matInput formControlName="name" placeholder="Enter name">
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="dialogRef.close()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="UpdateCategory()" [disabled]="productForm.invalid">Update</button>
+</mat-dialog-actions>

@@ -1,0 +1,47 @@
+.main-container {
+  height: 100vh;
+}
+
+.content {
+  padding: 20px;
+}
+
+.hide-on-large {
+  display: none;
+}
+
+/* Responsive example */
+@media (max-width: 768px) {
+  mat-sidenav {
+    width: 200px;
+  }
+
+  .hide-on-large {
+    display: inline-flex;
+  }
+}
+::ng-deep mat-sidenav {
+  background-color: red;
+  color: white; 
+}
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1a1717; /* الخلفية الداكنة كما في صورتك */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.main-container, mat-sidenav, mat-sidenav-content {
+  background: white !important;
+}
+
